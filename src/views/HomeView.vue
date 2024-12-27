@@ -1,5 +1,5 @@
 <script lang="ts">
-import { defineComponent, ref, reactive, computed, watch } from 'vue'
+import { defineComponent, ref, reactive, computed, watch, useTemplateRef } from 'vue'
 
 interface Person {
   name: string
@@ -26,11 +26,15 @@ export default defineComponent({
       }
     })
 
+    /* 模板引用 */
+    const userAgeRef = useTemplateRef('userAge')
+
     /* watch */
     watch(() => user.age, (newVal, oldValue) => {
       console.log('oldValue', oldValue)
       console.log('newValue', newVal)
       document.title = '目前的年龄是' + newVal
+      console.log('userAgeRef', userAgeRef.value)
     }, { flush: 'post' })
 
     return {
@@ -47,7 +51,7 @@ export default defineComponent({
   <main>
     <h1>响应式基础</h1>
     <h2>count: {{count}}</h2>
-    <h2>age: {{user.age}}</h2>
+    <h2 ref="userAge">age: {{user.age}}</h2>
     <button type="button" @click="increase">加1</button>
     <h1>计算属性</h1>
     <button type="button" :disabled="adultOnly.disabled">{{adultOnly.text}}</button>
