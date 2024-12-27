@@ -1,5 +1,5 @@
 <script lang="ts">
-import { defineComponent, ref, reactive, computed } from 'vue'
+import { defineComponent, ref, reactive, computed, watch } from 'vue'
 
 interface Person {
   name: string
@@ -26,6 +26,13 @@ export default defineComponent({
       }
     })
 
+    /* watch */
+    watch(() => user.age, (newVal, oldValue) => {
+      console.log('oldValue', oldValue)
+      console.log('newValue', newVal)
+      document.title = '目前的年龄是' + newVal
+    }, { flush: 'post' })
+
     return {
       count,
       user,
@@ -38,10 +45,12 @@ export default defineComponent({
 
 <template>
   <main>
-    <h1>count: {{count}}</h1>
-    <h1>age: {{user.age}}</h1>
+    <h1>响应式基础</h1>
+    <h2>count: {{count}}</h2>
+    <h2>age: {{user.age}}</h2>
     <button type="button" @click="increase">加1</button>
-    <br />
+    <h1>计算属性</h1>
     <button type="button" :disabled="adultOnly.disabled">{{adultOnly.text}}</button>
+    <h1>watch侦听一个或多个响应式数据源，并在数据源变化时调用所给的回调函数。</h1>
   </main>
 </template>
