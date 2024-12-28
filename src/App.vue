@@ -11,10 +11,10 @@ const onchange = () => console.log('change事件')
     <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
 
     <div class="wrapper">
-      <HelloWorld msg="路由切换" @change="onchange" />
+      <HelloWorld msg="路由切换" v-on:change="onchange" />
 
       <nav>
-        <RouterLink to="/">响应式基础</RouterLink>
+        <RouterLink to="/">vue基础</RouterLink>
         <RouterLink to="/about">About</RouterLink>
       </nav>
     </div>

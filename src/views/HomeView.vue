@@ -1,5 +1,6 @@
 <script lang="ts">
 import { defineComponent, ref, reactive, computed, watch, useTemplateRef } from 'vue'
+import { useMouse } from '@/hooks/useMouse.ts'
 
 interface Person {
   name: string
@@ -37,11 +38,16 @@ export default defineComponent({
       console.log('userAgeRef', userAgeRef.value)
     }, { flush: 'post' })
 
+    /* 组合式函数 */
+    const { x, y } = useMouse()
+
     return {
       count,
       user,
       increase,
       adultOnly,
+      x,
+      y,
     }
   }
 })
@@ -56,5 +62,6 @@ export default defineComponent({
     <h1>计算属性</h1>
     <button type="button" :disabled="adultOnly.disabled">{{adultOnly.text}}</button>
     <h1>watch侦听一个或多个响应式数据源，并在数据源变化时调用所给的回调函数。</h1>
+    <h1>组合式函数, 当前鼠标位置： {{x}}, {{y}}</h1>
   </main>
 </template>
