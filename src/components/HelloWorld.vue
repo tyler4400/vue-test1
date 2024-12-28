@@ -1,12 +1,20 @@
 <script setup lang="ts">
+import { defineEmits } from 'vue'
+
 defineProps<{
   msg: string
 }>()
+
+
+/* 事件 */
+const emitChange = defineEmits(['change'])
+
 </script>
 
 <template>
   <div class="greetings">
     <h1 class="green">{{ msg }}</h1>
+    <button type="button" @click="emitChange('change')">emit change</button>
   </div>
 </template>
 
