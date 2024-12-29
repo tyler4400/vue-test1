@@ -53,6 +53,7 @@ const { result, loading } = useUrlLoader<DogResult>('https://dog.ceo/api/breeds/
     <h1>useUrlLoader</h1>
     <span v-if="loading">加载中</span>
     <img v-else :src="result?.message" alt="" style="width: 300px;" />
+    <h1>自定义插件 - {{$toUpperCase('hello')}}</h1>
 
   </main>
 </template>

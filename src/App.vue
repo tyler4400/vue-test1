@@ -29,7 +29,12 @@ const onchange = () => console.log('change事件')
     </div>
   </header>
 
-  <RouterView />
+  <Suspense>
+    <RouterView />
+    <template #fallback>
+      Suspense的fallback~~~, 好像没起作用
+    </template>
+  </Suspense>
 </template>
 
 <style scoped>
