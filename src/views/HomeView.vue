@@ -1,5 +1,5 @@
-<script lang="ts">
-import { defineComponent, ref, reactive, computed, watch, useTemplateRef } from 'vue'
+<script setup lang="ts">
+import { ref, reactive, computed, watch, useTemplateRef } from 'vue'
 import { useMouse } from '@/hooks/useMouse.ts'
 import { useUrlLoader } from '@/hooks/useUrlLoader.ts'
 
@@ -8,61 +8,45 @@ interface Person {
   age: number
 }
 
-interface DogRuslt {
+interface DogResult {
   message: string
   status: string
 
 }
 
 /* 响应式基础 */
-export default defineComponent({
-  name: 'HomeView',
-  setup() {
-    const count = ref<number>(0)
-    const user = reactive<Person>({ name: 'tyler', age: 10 })
-    const increase = () => {
-      count.value++
-      user.age++
-    }
+const count = ref<number>(0)
+const user = reactive<Person>({ name: 'tyler', age: 10 })
+const increase = () => {
+  count.value++
+  user.age++
+}
 
-    /* 计算属性 */
-    const adultOnly = computed<{ disabled: boolean, text: string}>(() => {
-      if (user.age >= 18) {
-        return { disabled: false, text: '可以访问'}
-      } else {
-        return { disabled: true, text: '18禁' }
-      }
-    })
-
-    /* 模板引用 */
-    const userAgeRef = useTemplateRef('userAge')
-
-    /* watch */
-    watch(() => user.age, (newVal, oldValue) => {
-      console.log('oldValue', oldValue)
-      console.log('newValue', newVal)
-      document.title = '目前的年龄是' + newVal
-      console.log('userAgeRef', userAgeRef.value)
-    }, { flush: 'post' })
-
-    /* 组合式函数 */
-    const { x, y } = useMouse()
-
-    /* useUrlLoader */
-    const { result, loading } = useUrlLoader<DogRuslt>('https://dog.ceo/api/breeds/image/random')
-
-    return {
-      count,
-      user,
-      increase,
-      adultOnly,
-      x,
-      y,
-      result,
-      loading,
-    }
+/* 计算属性 */
+const adultOnly = computed<{ disabled: boolean, text: string}>(() => {
+  if (user.age >= 18) {
+    return { disabled: false, text: '可以访问'}
+  } else {
+    return { disabled: true, text: '18禁' }
   }
 })
+
+/* 模板引用 */
+const userAgeRef = useTemplateRef('userAge')
+
+/* watch */
+watch(() => user.age, (newVal, oldValue) => {
+  console.log('oldValue', oldValue)
+  console.log('newValue', newVal)
+  document.title = '目前的年龄是' + newVal
+  console.log('userAgeRef', userAgeRef.value)
+}, { flush: 'post' })
+
+/* 组合式函数 */
+const { x, y } = useMouse()
+
+/* useUrlLoader */
+const { result, loading } = useUrlLoader<DogResult>('https://dog.ceo/api/breeds/image/random')
 </script>
 
 <template>
