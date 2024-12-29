@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
+import { langKey } from '@/keys.ts'
+import { provide, ref } from 'vue'
+
+/* 依赖注入 */
+const lang = ref('en')
+const changeLang = (type: string) => {
+  lang.value = type
+}
+provide(langKey, lang)
 
 const onchange = () => console.log('change事件')
 
@@ -12,7 +21,7 @@ const onchange = () => console.log('change事件')
 
     <div class="wrapper">
       <HelloWorld msg="路由切换" @change="onchange" />
-
+      <button type="button" @click="changeLang('ch')">设置语言为ch</button>
       <nav>
         <RouterLink to="/">vue基础</RouterLink>
         <RouterLink to="/about">About</RouterLink>
