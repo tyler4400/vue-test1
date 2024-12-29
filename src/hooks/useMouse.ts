@@ -1,7 +1,7 @@
 import { ref, onUnmounted, onMounted } from 'vue'
 
 /**
- * $END$
+ * 组合式函数
  * @author tylerzzheng
  */
 export const useMouse = () => {
