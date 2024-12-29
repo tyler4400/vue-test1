@@ -2,17 +2,7 @@
 import { ref, reactive, computed, watch, useTemplateRef } from 'vue'
 import { useMouse } from '@/hooks/useMouse.ts'
 import { useUrlLoader } from '@/hooks/useUrlLoader.ts'
-
-interface Person {
-  name: string
-  age: number
-}
-
-interface DogResult {
-  message: string
-  status: string
-
-}
+import type { Person, DogResult } from '@/types.ts'
 
 /* 响应式基础 */
 const count = ref<number>(0)
