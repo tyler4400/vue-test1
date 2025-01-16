@@ -3,7 +3,9 @@ import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
 import { langKey } from '@/keys.ts'
 import { provide, ref } from 'vue'
-
+import { type ButtonProps, Button as TButton } from 'tyler-element'
+// import { Button as VKButton } from '@vikingmute/v-element'
+// import ButtonProps from 'tyler-element'
 /* 依赖注入 */
 const lang = ref('en')
 const changeLang = (type: string) => {
@@ -12,6 +14,11 @@ const changeLang = (type: string) => {
 provide(langKey, lang)
 
 const onchange = () => console.log('change事件')
+
+const aaa: ButtonProps = {
+  autofocus: false
+}
+console.log(aaa)
 
 </script>
 
@@ -22,9 +29,12 @@ const onchange = () => console.log('change事件')
     <div class="wrapper">
       <HelloWorld msg="路由切换" @change="onchange" />
       <button type="button" @click="changeLang('ch')">设置语言为ch</button>
+      <TButton type="primary">tyler-element</TButton>
+<!--      <VKButton type="primary">V-element</VKButton>-->
       <nav>
         <RouterLink to="/">vue基础</RouterLink>
         <RouterLink to="/about">About</RouterLink>
+        <RouterLink to="/test">测试tyler-element</RouterLink>
       </nav>
     </div>
   </header>
