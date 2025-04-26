@@ -35,6 +35,7 @@ console.log(aaa)
         <RouterLink to="/">vue基础</RouterLink>
         <RouterLink to="/about">About</RouterLink>
         <RouterLink to="/test">测试tyler-element</RouterLink>
+        <RouterLink to="/attr">透传attr</RouterLink>
       </nav>
     </div>
   </header>

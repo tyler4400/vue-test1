@@ -42,6 +42,11 @@ const router = createRouter({
       // which is lazy-loaded when the route is visited.
       component: () => AsyncComp('../views/TestElement.vue'),
     },
+    {
+      path: '/attr',
+      name: 'attr',
+      component: () => AsyncComp('../views/ScopeTest.vue'),
+    },
   ],
 })
 
